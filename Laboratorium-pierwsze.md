@@ -28,7 +28,7 @@ Python 🐍
 - odpowiada za jednoczesne uruchomienie dwóch węzłów : my_publisher_node oraz turtlesim_node
 
 # Instrukcja uruchomienia 🚀 :
-1) zbudowanie pakietu w katalogu roboczym: colcon build **--packages-select turtle_keyboard**
+1) zbudowanie pakietu w katalogu roboczym: **colcon build --packages-select turtle_keyboard**
 2) w nowym oknie terminala(będąc w katalogu roboczym) należy wskazać źródło plików  **. install/setup.bash**
 3) uruchomienie roslaunch **ros2 launch turtle_keyboard turtle_keyboard_launch.py**
 
@@ -40,3 +40,5 @@ Zmiana parametrów możliwa jest na dwa sposoby:
 
 # Schemat i opis struktury systemu wraz z użytymi mechanizmami komunikacji:
 Poniżej znajduje się schemat komunikacji **(rqt_graph)**
+
+Węzeł **my_publisher_node** publikuje informację (wciśnięcia klawiszy) na temacie **/turtle1/cmd_vel**. Węzeł **/turtlesim** subsktybuje ten temat i otrzymuje informacje.
