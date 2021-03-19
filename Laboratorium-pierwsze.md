@@ -19,7 +19,7 @@ Python 🐍
         - ⬆️ "up" <- klawisz do jazdy na wprost, 
         - ⬇️ "down" <- klawisz do jazdy w tył,
         - ⬅️ "left" <- klawisz do jazdy w lewo,
-        - ➡️ "down" <- klawisz do jazdy w prawo,
+        - ➡️ "right" <- klawisz do jazdy w prawo,
 - metoda turtle_movement()
     - pobiera wartości parametrów z węzła my_publisher_node
     - publikuje wiadomość w formacie Twist() zadając prędkość liniową/kątową w zależności od sterowania
