@@ -9,7 +9,7 @@ Python 🐍
 **Plik główny programu:** new_keys.py
 
 ## new_keys.py ⌨️ 
-- korzysta zarówno z bibliotek ROS2 w celu umożliwienia tworzenia węzłów/zadawania prędkości/wczytywania parametrów oraz z bibliotek języka Python - niezbędnych wczytywania naciśnięć klawiszy sterujących ruchem zółwia 🐢 
+- korzysta zarówno z bibliotek ROS2 w celu umożliwienia tworzenia węzłów/zadawania prędkości/wczytywania parametrów oraz z bibliotek języka Python - niezbędnych do wczytywania naciśnięć klawiszy sterujących ruchem żółwia 🐢 
 - funkcja getKey() odpowiada za obsługę naciśnięcia klawisza sterującego, zwraca wciśnięty na klawiaturze znak w formacie *string*
 - ### klasa MyPublisher(Node) 
     - w konstruktorze tworzony jest węzeł my_publisher_node
@@ -19,7 +19,7 @@ Python 🐍
         - ⬆️ "up" <- klawisz do jazdy na wprost, 
         - ⬇️ "down" <- klawisz do jazdy w tył,
         - ⬅️ "left" <- klawisz do jazdy w lewo,
-        - ➡️ "up" <- klawisz do jazdy w prawo,
+        - ➡️ "down" <- klawisz do jazdy w prawo,
 - metoda turtle_movement()
     - pobiera wartości parametrów z węzła my_publisher_node
     - publikuje wiadomość w formacie Twist() zadając prędkość liniową/kątową w zależności od sterowania
