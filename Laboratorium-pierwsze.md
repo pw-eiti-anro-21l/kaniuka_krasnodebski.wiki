@@ -33,8 +33,8 @@ Python 🐍
 3) uruchomienie roslaunch **ros2 launch turtle_keyboard turtle_keyboard_launch.py**
 
 Zmiana parametrów możliwa jest na dwa sposoby:
-1) Z linii komendy **ros2 param set /my_publisher_node <parametr> <wartość>**  
- Komenda **ros2 param describe /my_publisher_node <parametr>** wyświetli opis parametru
+1) Z linii komendy **ros2 param set /my_publisher_node `<parametr>` `<wartość>`**  
+ ( Komenda **ros2 param describe /my_publisher_node `<parametr>`** wyświetli opis parametru )  
 2) Bezpośrednio w pliku roslaunch  
 
 
