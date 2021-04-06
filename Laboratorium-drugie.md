@@ -28,6 +28,9 @@ Plik **kartman.urdf.xacro.xml** zawiera opis manipulatora w URDF. Robota umieszc
 
 ### Stawy zablokowane :no_entry::
 W pierwszym podejściu ustawiamy typ wszystkich stawów manipulatora na "fixed". Następnie tworzymy plik launch, który uruchamia węzeł _robot_state_publisher_ oraz wizualizator _RViz2_.  
+### Schemat i opis struktury systemu wraz z użytymi mechanizmami komunikacji:  
+Węzeł _robot state publisher_ publikuje na temacie _tf_ informację o stanie robota (położeniach i orientacjach jego poszczególnych elementów). Po uruchomieniu wizualizacji w RViz2 mamy możliwość wyboru tematu - temat _/robot_description_ pośredniczy w nawiązaniu połączenia z wizualizatorem i dzięki temu możemy zobaczyć strukturę manipulatora oraz ułożenie układów współrzędnych związanych ze stawami (_tf_).
+
    
 ![image](https://user-images.githubusercontent.com/80155305/113694871-90b3d280-96d0-11eb-8ad9-9b740bd50fa7.png)
 
@@ -38,7 +41,7 @@ Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami m
 (screen struktury z rqt_graph)
 
 (widok poprzesuwanego robota w ruchu)
-W tym wypadku tworzymy dwa pliki launch. Pierwszy uruchamia RViz2 oraz węzeł _robot_state_publisher_, a drugi węzły _joint_state_publisher_ oraz _joint_state_publisher_gui_.
+W tym wypadku tworzymy dwa pliki launch. Pierwszy uruchamia RViz2 oraz węzeł _robot_state_publisher_, a drugi węzły _joint_state_publisher_ oraz _joint_state_publisher_gui_. Joint_state_publisher generuje wartości złączowe (w nasym przypadku przesunięca) i publikuje je na temacie /joint_state. Uściślając joint state publisher jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
 
 ## Uruchomienie 🚀 :
 1. Przed uruchomieniem należy zainstalować niezbędne pakiety (komendy poniżej):  
