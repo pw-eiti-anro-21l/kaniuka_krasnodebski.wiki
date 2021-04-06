@@ -9,7 +9,8 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 ![image](https://user-images.githubusercontent.com/80155305/113685976-13d02b00-96c7-11eb-81cd-5808708e7046.png)
 
 
-Po naszkicowaniu robota i odpowiednim zorientowaniu poszczególnych układów współrzędnych okazało się, że jest to manipulator kartezjański. Wstępnie utworzony plik URDF pozwolił na wizualizację robota:
+Po naszkicowaniu robota i odpowiednim zorientowaniu poszczególnych układów współrzędnych okazało się, że jest to manipulator kartezjański. Wstępnie utworzony plik URDF pozwolił na wizualizację robota:  
+![image](https://user-images.githubusercontent.com/80155305/113690677-f5206300-96cb-11eb-9403-c276c9f7fe4f.png)
 
 (widok manipulatora) + (widok układów współrzędnych przy wyłączonym pokazywaniu członów)
 
@@ -25,9 +26,9 @@ Opis plików:
 Plik **kartman.urdf.xacro.xml** zawiera opis manipulatora w URDF. Robota umieszczamy na podstawie, która unosi go ponad poziom ziemi. Do ostatniego członu dołączamy narzędzie 🔨(tool) bez wewnętrznych stopni swobody. Parametry (między innymi długości członów) wczytujemy z serwera parametrów poprzez dodanie wskazania na plik **urdf_wartosci.yaml** na początku opisu robota w pliku **kartman.urdf.xacro.xml**.
 
 ### Stawy zablokowane :no_entry::
-W pierwszym podejściu ustawiamy typ wszystkich stawów manipulatora na "fixed". Następnie tworzymy plik launch, który uruchamia węzeł _robot_state_publisher_ oraz wizualizator _RViz2_.
+W pierwszym podejściu ustawiamy typ wszystkich stawów manipulatora na "fixed". Następnie tworzymy plik launch, który uruchamia węzeł _robot_state_publisher_ oraz wizualizator _RViz2_.  
 
-(screen struktury z rqt_graph)
+![image](https://user-images.githubusercontent.com/80155305/113691657-f4d49780-96cc-11eb-8e62-bd874aa63f06.png)
 
 ### Stawy ruchome :heavy_check_mark::
 Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami między członami. Ponieważ Kartman ma przeguby przesuwne (translacyjne), pierwsze trzy złącza są typu _"prismatic"_, a złącze ostatnie pozostaje nieruchome (_"fixed"_), gdyż narzędzie nie ma wewnętrznych stopni swobody.
