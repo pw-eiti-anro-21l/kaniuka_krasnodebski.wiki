@@ -21,7 +21,7 @@ W celu uproszczenia opisu pracy nad tym robotem postanowiliśmy go nazwać 😃 
 Opis plików:
 * **convert_dh.py** - program wczytuję tablicę DH z pliku w formacie .json, następnie tworzy stosowne macierze przekształcenia jednorodnego. Na podstawie macierzy wynikowej powstałej z wymnożenia czterech macierzy (_Trans_z , Rot_z, Trans_x, Rot_x_) wylicza zestaw kątów _RPY_ oraz wzajemnych położeń złącz. Program korzysta z dedykowanej biblioteki _PyKDL_ (Kinematics and Dynamics Library)
 * **Tablica_MD-H.json** - plik z tabelą DH w formacie .json
-* **urdf_wartosci.yaml** - plik zwracany przez convert_dh.py z wyliczonymi położeniami i orientacjami układów współrzędnych związanych ze złączami manipulatora
+* **urdf_wartosci.yaml** - plik zwracany przez _convert_dh.py_ z wyliczonymi położeniami i orientacjami układów współrzędnych związanych ze złączami manipulatora
 
 ### URDF :computer::
 Plik **kartman.urdf.xacro.xml** zawiera opis manipulatora w URDF. Robota umieszczamy na podstawie, która unosi go ponad poziom ziemi. Do ostatniego członu dołączamy narzędzie 🔨(tool) bez wewnętrznych stopni swobody. Parametry (między innymi długości członów) wczytujemy z serwera parametrów poprzez dodanie wskazania na plik **urdf_wartosci.yaml** na początku opisu robota w pliku **kartman.urdf.xacro.xml**.
@@ -35,13 +35,13 @@ Węzeł _robot state publisher_ publikuje na temacie _tf_ informację o stanie r
 ![image](https://user-images.githubusercontent.com/80155305/113694871-90b3d280-96d0-11eb-8ad9-9b740bd50fa7.png)
 
 ### Stawy ruchome :heavy_check_mark::
-Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami między członami. Ponieważ Kartman ma przeguby przesuwne (translacyjne), pierwsze trzy złącza są typu _"prismatic"_, a złącze ostatnie pozostaje nieruchome (_"fixed"_), gdyż narzędzie nie ma wewnętrznych stopni swobody.
+Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami między członami. Ponieważ Kartman ma przeguby przesuwne (translacyjne), pierwsze trzy złącza są typu _"prismatic"_, a złącze ostatnie pozostaje nieruchome (_"fixed"_), gdyż narzędzie nie ma wewnętrznych stopni swobody.  
+### Struktura mechanizmu komunikacji:
 
 
-(screen struktury z rqt_graph)
+![image](https://user-images.githubusercontent.com/80155305/113700756-834e1680-96d7-11eb-9ac4-1abdf8a0ab20.png)  
 
-(widok poprzesuwanego robota w ruchu)
-W tym wypadku tworzymy dwa pliki launch. Pierwszy uruchamia RViz2 oraz węzeł _robot_state_publisher_, a drugi węzły _joint_state_publisher_ oraz _joint_state_publisher_gui_. Joint_state_publisher generuje wartości złączowe (w nasym przypadku przesunięca) i publikuje je na temacie /joint_state. Uściślając joint state publisher jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
+W tym wypadku tworzymy dwa pliki _launch_. Pierwszy uruchamia RViz2 oraz węzeł __robot_state_publisher__, a drugi węzły __joint_state_publisher__ oraz __joint_state_publisher_gui__. _Joint_state_publisher_ generuje wartości złączowe (w naszym przypadku przesunięcia) i publikuje je na temacie _/joint_state_. Uściślając, _joint_state_publisher_ jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
 
 ## Uruchomienie 🚀 :
 1. Przed uruchomieniem należy zainstalować niezbędne pakiety (komendy poniżej):  
