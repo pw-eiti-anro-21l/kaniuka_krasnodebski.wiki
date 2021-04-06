@@ -10,9 +10,10 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 
 
 Po naszkicowaniu robota i odpowiednim zorientowaniu poszczególnych układów współrzędnych okazało się, że jest to manipulator kartezjański. Wstępnie utworzony plik URDF pozwolił na wizualizację robota:  
-![image](https://user-images.githubusercontent.com/80155305/113690677-f5206300-96cb-11eb-9403-c276c9f7fe4f.png)
-
-(widok manipulatora) + (widok układów współrzędnych przy wyłączonym pokazywaniu członów)
+### 1) Widok struktury manipulatora z programu RViz2  
+![image](https://user-images.githubusercontent.com/80155305/113690677-f5206300-96cb-11eb-9403-c276c9f7fe4f.png)  
+### 2) Układy współrzędnych związane z kolejnymi złączami manipulatora  
+![image](https://user-images.githubusercontent.com/80155305/113692807-37e33a80-96ce-11eb-85de-cd20648cfdfc.png)
 
 W celu uproszczenia opisu pracy nad tym robotem postanowiliśmy go nazwać 😃 . Manipulator kartezjański w języku angielskim to _**cart**esian **man**ipulator_ - nadaliśmy mu lekko spolszczoną nazwę **KARTMAN**.
 
@@ -27,8 +28,8 @@ Plik **kartman.urdf.xacro.xml** zawiera opis manipulatora w URDF. Robota umieszc
 
 ### Stawy zablokowane :no_entry::
 W pierwszym podejściu ustawiamy typ wszystkich stawów manipulatora na "fixed". Następnie tworzymy plik launch, który uruchamia węzeł _robot_state_publisher_ oraz wizualizator _RViz2_.  
-
-![image](https://user-images.githubusercontent.com/80155305/113691657-f4d49780-96cc-11eb-8e62-bd874aa63f06.png)
+   
+![image](https://user-images.githubusercontent.com/80155305/113694871-90b3d280-96d0-11eb-8ad9-9b740bd50fa7.png)
 
 ### Stawy ruchome :heavy_check_mark::
 Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami między członami. Ponieważ Kartman ma przeguby przesuwne (translacyjne), pierwsze trzy złącza są typu _"prismatic"_, a złącze ostatnie pozostaje nieruchome (_"fixed"_), gdyż narzędzie nie ma wewnętrznych stopni swobody.
