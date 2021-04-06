@@ -51,4 +51,4 @@ W tym wypadku tworzymy dwa pliki launch. Pierwszy uruchamia RViz2 oraz węzeł _
 * W pierwszej konsoli : **ros2 launch lab2_manipulator demo2.launch.py** 
 *  w drugiej konsoli **ros2 launch lab2_manipulator demo3.launch.py** (w drugiej konsoli również należy wskazać ścieżkę do plików źródłowych)
 
-(wykresy z rqt_plot)
+## Wykresy z rqt_plot :chart_with_upwards_trend::  
