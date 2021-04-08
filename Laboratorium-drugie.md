@@ -38,8 +38,8 @@ Węzeł _robot state publisher_ publikuje na temacie _tf_ informację o stanie r
 Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami między członami. Ponieważ Kartman ma przeguby przesuwne (translacyjne), pierwsze trzy złącza są typu _"prismatic"_, a złącze ostatnie pozostaje nieruchome (_"fixed"_), gdyż narzędzie nie ma wewnętrznych stopni swobody.  
 ### Struktura mechanizmu komunikacji:
 
+![image](https://user-images.githubusercontent.com/80155305/114059691-eafd9080-9894-11eb-8561-b8592b75f71c.png)
 
-![image](https://user-images.githubusercontent.com/80155305/113700756-834e1680-96d7-11eb-9ac4-1abdf8a0ab20.png)  
 
 W tym wypadku tworzymy dwa pliki _launch_. Pierwszy uruchamia RViz2 oraz węzeł __robot_state_publisher__, a drugi węzły __joint_state_publisher__ oraz __joint_state_publisher_gui__. _Joint_state_publisher_ generuje wartości złączowe (w naszym przypadku przesunięcia) i publikuje je na temacie _/joint_state_. Uściślając, _joint_state_publisher_ jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
 
