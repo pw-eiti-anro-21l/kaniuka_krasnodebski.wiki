@@ -41,7 +41,7 @@ Plik **kartman_move.urdf.xacro.xml** opisuje robota z ruchomymi połączeniami m
 ![image](https://user-images.githubusercontent.com/80155305/114059691-eafd9080-9894-11eb-8561-b8592b75f71c.png)
 
 
-W tym wypadku tworzymy dwa pliki _launch_. Pierwszy uruchamia RViz2 oraz węzeł __robot_state_publisher__, a drugi węzły __joint_state_publisher__ oraz __joint_state_publisher_gui__. _Joint_state_publisher_ generuje wartości złączowe (w naszym przypadku przesunięcia) i publikuje je na temacie _/joint_state_. Uściślając, _joint_state_publisher_ jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
+W tym wypadku tworzymy dwa pliki _launch_. Pierwszy uruchamia RViz2 oraz węzeł __robot_state_publisher__, a drugi węzeł __joint_state_publisher_gui__. _Joint_state_publisher_gui_ generuje wartości złączowe (w naszym przypadku przesunięcia) i publikuje je na temacie _/joint_states_. Uściślając, _joint_state_publisher_gui_ jest narzędziem do "debuggowania" struktury robota na etapie, gdy nie posiadamy jeszcze np. programu do sterowania położeniem manipulatora (będzie to temat kolejnego zadania). GUI pozwala nam na ustawianie wartości złączowych przy pomocy suwaków, dzięki czemu możemy sprawdzić np. poprawność limitów przesunięć w złączach.  
 
 ## Uruchomienie 🚀 :
 1. Przed uruchomieniem należy zainstalować niezbędne pakiety (komendy poniżej):  
