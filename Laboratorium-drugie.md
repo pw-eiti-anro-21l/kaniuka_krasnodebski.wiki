@@ -55,3 +55,8 @@ W tym wypadku tworzymy dwa pliki _launch_. Pierwszy uruchamia RViz2 oraz węzeł
 5. [Ruchome stawy] 
 * W pierwszej konsoli : **ros2 launch lab2_manipulator demo2.launch.py** 
 *  w drugiej konsoli **ros2 launch lab2_manipulator demo3.launch.py** (w drugiej konsoli również należy wskazać ścieżkę do plików źródłowych)
+
+## Wyniki testów 📊 :
+### Testy sprawdzające poprawność działania systemu przeprowadziliśmy wykorzystując narzędzie _**rqt_plot**_:  
+![image](https://user-images.githubusercontent.com/80155305/114950818-2af3e300-9e54-11eb-8474-8381d2efca63.png)  
+![image](https://user-images.githubusercontent.com/80155305/114950911-51b21980-9e54-11eb-82a2-b6ec422b9b8d.png)
