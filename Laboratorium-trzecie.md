@@ -13,7 +13,7 @@
 * parametry potrzebne do utworzenia MPJ wczytywane są z pliku _Tablica_MD-H.json_
 * macierz opisująca wzajemne położenie dwóch układów współrzędnych tworzona jest zgodnie ze wzorem:  
 ![image](https://user-images.githubusercontent.com/80155305/115143932-33157380-a04a-11eb-9c71-4a92f4794da2.png)
-* pozycję końcówki otrzymujemy poprzez przemnożenie MPJ (w naszym przypadku n = 3, gdyż tak jest liczba wierszy w tabeli DH 📓 )
+* pozycję końcówki otrzymujemy poprzez przemnożenie MPJ (u nas n = 3, gdyż taka jest liczba wierszy w tabeli DH 📓 )
 ![image](https://user-images.githubusercontent.com/80155305/115143976-6821c600-a04a-11eb-81df-f6f0b787c7f4.png)
 * wynikowa macierz zawiera wszystkie potrzebne informacje tj. **wektor położenia** oraz **macierz rotacji**
 * macierz rotacji przekształcana jest do _kwaternionu_ ponieważ jest to wymagany format w wiadomości _geometry_msgs/Pose.msg_
