@@ -61,7 +61,7 @@
 
 ⚠️ **Wyraźnie widać, że pozycja końcówki obliczona przez oba, autorskie węzły jest identyczna. Pozycja układu generowana przez _/tf_ (Transformations) nie jest zgodna z dwoma pozostałymi. Wynika to z faktu, że ten układ związany jest z ostatnim złączem (_link_3__tool_), które jest typu _fixed_. W autorskich węzłach długość końcówki została uwzględniona jako _offset_ - z tego wynika widoczne na powyższej grafice przesunięcie.**
 
-### 2. Wydruki położenia w przestrzenie konfiguracyjnej i operacyjnej z wykorzystaniem programu rqt_plot 📊 :
+### 2. Wydruki położenia w przestrzeni konfiguracyjnej i operacyjnej z wykorzystaniem programu rqt_plot 📊 :
 ### Położenie: 
 ![image](https://user-images.githubusercontent.com/80155305/115555699-17130b80-a2b0-11eb-86f8-12a7c04eda0c.png)  
 
