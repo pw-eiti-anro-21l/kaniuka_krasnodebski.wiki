@@ -34,7 +34,7 @@ Zdecydowaliśmy się na implementację interpolacji wielomianem 3-go stopnia. Mo
 ## Opis plików źródłowych 📄 : 
 
 ## Opis struktury systemu 📞 : 
-![image](https://user-images.githubusercontent.com/80155305/116981031-4a4d9580-acc7-11eb-92d4-7ac1a040dc58.png)
+![image](https://user-images.githubusercontent.com/80155305/116981254-8d0f6d80-acc7-11eb-8a95-f7f96fd4c9da.png)
 
 ## Instrukcja uruchomienia systemu 🚀 : 
 
