@@ -58,12 +58,15 @@ ________________________________________________________________________________
 ## Opis plików źródłowych 📄 : 
 
 ## Opis struktury systemu 📞 : 
+![image](https://user-images.githubusercontent.com/80155305/116990689-c0f09000-acd3-11eb-9ca4-30a06519a39b.png)
 
 ## Instrukcja uruchomienia systemu 🚀 : 
 
 ## Przebieg testów 👨‍🔬 : 
 
-_* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_
+_* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_  
+
+![image](https://user-images.githubusercontent.com/80155305/116990861-fe551d80-acd3-11eb-9db6-c00330ae2f25.png)
 
 
 
