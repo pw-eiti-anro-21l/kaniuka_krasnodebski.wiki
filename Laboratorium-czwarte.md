@@ -124,7 +124,20 @@ Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
 ## Wykresy trajektorii interpolatorów (orientacja jako kwaternion) 📉 
 Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
 :-------------------------:|:-------------------------:
-![](https://cdn.discordapp.com/attachments/825815082906550304/839563165188620338/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562448893640784/unknown.png) 
+![](https://cdn.discordapp.com/attachments/825815082906550304/839563165188620338/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562448893640784/unknown.png)   
+  
+## ❗ UWAGA  
+Powyższe wykresy nie przypominają kształtem ani linii prostej, ani wielomianu stopnia trzeciego. _**Dlaczego?**_ - Na wykresach widzimy zależność elementów kwaternionu _(w,x,y,z)_ od czasu, ponieważ to właśnie kwaternion jest wymaganym formatem podawania orientacji w wiadomości _PoseStamped_. My zdecydowaliśmy się na interpolację w przestrzeni kątów **R-P-Y** wyrażonych w stopniach. Według nas jest to logiczne i zgodne z intuicją podejście. Nie możemy również wymagać, aby użytkownik korzystający z serwisu podał pożądaną orientację w postaci kwaternionu 🤣 , gdyż jest to o wiele mniej intuicyjne i wygodne niż podanie zestawy kątów **R-P-Y**.
+
+
+## Wykresy trajektorii interpolatorów (orientacja jako RPY) 📉   
+Poniżej widzimy przykładowe wykresy trajektorii zmiennych (czyli kolejno kątów _roll,pitch,yaw_) dla orientacji zadanej równej:   
+_**roll = 30 stopni**_  
+_**pitch = 60 stopni**_  
+_**yaw = 90 stopni**_   
+Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/80155305/117208769-cb0aaf80-adf5-11eb-976e-0641bd8b1ec2.png)  |  ![](https://user-images.githubusercontent.com/80155305/117208831-dfe74300-adf5-11eb-881b-4a0608fc1204.png) 
 
 _* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_  
 
