@@ -34,8 +34,8 @@ Zdecydowaliśmy się na implementację interpolacji wielomianem 3-go stopnia. Mo
 
 
 ## Opis plików źródłowych 📄 : 
- - **jint.py** - plik zawierający węzeł klienta serwisu interpolacji liniowej. Przy wywoływaniu w konsoli przyjmuje konieczne parametry takie jak: położenia zadane w stawach, czas oraz rodzaj interpolacji 📈. Obsługuje również wszystkie wyjątki związane z np. podaniem położenia zadanego poza limitem, podanie zerowego czasu ruchu, podanie niepoprawnej liczby parametrów. Po zakończeniu interpolacji wyświetla komunikat o parametrach procesu interpolacji oraz o jej pomyślnym zakończeniu 👍 
-- **jint_control_srv.py** - plik z węzłem serwisu obsługującego interpolację liniową. W zależności od wyboru typu interpolacji publikowane są kolejne położenia stawów ( co okres próbkowania 0.1s). Cały opis mechanizmu interpolacji został już opisany powyżej (odpowiednio dla liniowej i wielomianowej). W tym węźle znajduje się również _MarkerPublisher_ - dzięki niemu możemy obserwować trajektorię w programie RViz2.
+ - **jint.py** - plik zawierający węzeł klienta serwisu obsługującego interpolację. Przy wywoływaniu w konsoli przyjmuje konieczne parametry takie jak: położenia zadane w stawach, czas oraz rodzaj interpolacji 📈. Obsługuje również wszystkie wyjątki związane z np. podaniem położenia zadanego poza limitem, podanie zerowego czasu ruchu, podanie niepoprawnej liczby parametrów. Po zakończeniu interpolacji wyświetla komunikat o parametrach procesu interpolacji oraz o jej pomyślnym zakończeniu 👍 
+- **jint_control_srv.py** - plik z węzłem serwisu obsługującego interpolację. W zależności od wyboru typu interpolacji publikowane są kolejne położenia stawów ( co okres próbkowania 0.1s). Cały opis mechanizmu interpolacji został już opisany powyżej (odpowiednio dla liniowej i wielomianowej). W tym węźle znajduje się również _MarkerPublisher_ - dzięki niemu możemy obserwować trajektorię w programie RViz2.
 
 ### ⚠️ WAŻNE
 W repozytorium oprócz pakietów z poszczególnych laboratoriów znajduje się także pakiet **_interpolation_interfaces_**. Jest to osobna pakiet zawierający folder _**/srv**, w którym są przechowywane pliki z definicją struktur komunikacji w ramach serwisów. Pakiet ten został wydzielony, ponieważ utworzenie customowego serwisu wymaga podania odpowiedniej zależności w pliku **CMake.txt** (a do wszystkich innych pakietów używamy _setup.py_).
@@ -85,17 +85,30 @@ ________________________________________________________________________________
 ## Druga część zadania -> interpolacja w przestrzeni operacyjnej (Kartezjańskiej) 📐 : 
 ### Cel zadania ✏️ : 
 - generowanie pozycji układu (niezwiązanego z robotem) poprzez interpolację w przestrzeni operacyjnej
-- węzeł interpolujący wysyła do RViz2 wiadomośc typu **PoseStamped** z pakietu _geometry_msgs_
+- węzeł interpolujący wysyła do RViz2 wiadomość typu **PoseStamped** z pakietu _geometry_msgs_
 - wersja podstawowa - interpolacja położenia ze stałą orientacją 🗺️ 
 - wersja rozszerzona - interpolacja również orientacji 🧭 
 - wizualizacja poruszającego się układu w RViz2 z zaznaczeniem pozycji 🖊️ 
 
 ## Opis plików źródłowych 📄 : 
+ - **oint.py** - plik zawierający węzeł klienta serwisu obsługującego interpolację. Budowa i funkcjonalności zaimplementowane w tym pliku są całkowicie analogiczne względem pliku _jint.py_, więc nie będziemy ich opisywać ponownie.
+- **oint_control_srv.py** - plik z węzłem serwisu obsługującym interpolację. Również jest on analogiczny do swojego odpowiednika _jint_control_srv.py_. Rozszerzenie polega na zaimplementowaniu interpolacji trajektorii w przestrzeni operacyjnej 📐. Interpolację wykonujemy operując na kątach **R-P-Y** podanych przez użytkownika (kąty wyrażone w _stopniach_). Wyznaczamy kolejne orientacje _RPY_ w dyskretnych chwilach czasu, zamieniamy je na kwaternion i publikujemy na topicu _/joint_states_ razem z informacjami o położeniu.
 
-## Opis struktury systemu 📞 : 
+## Struktura systemu 📞 : 
 ![image](https://user-images.githubusercontent.com/80155305/116990689-c0f09000-acd3-11eb-9ca4-30a06519a39b.png)
 
 ## Instrukcja uruchomienia systemu 🚀 : 
+1) budujemy dwie paczki jak wyżej  
+**colcon build --symlink-install --packages-select interpolation_interfaces**    
+**colcon build --symlink-install --packages-select lab4_interpolacja**   
+2) Uruchamiamy plik launch zawierający Rviz2 z od razu skonfigurowanym _PoseStamped_, _TF_, _MarkerArrays_   
+**ros2 launch lab4_interpolacja lab4.launch.py**  
+3) Uruchomienie serwisu  
+**ros2 run lab4_interpolacja service2**  
+4) Uruchomienie węzła klienta z odpowiednimi parametrami  
+**ros2 run lab4_interpolacja client2 [ x y z rol pitch yaw czas typ ]**  
+
+⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 : 
 
