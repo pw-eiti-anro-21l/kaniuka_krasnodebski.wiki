@@ -1,8 +1,9 @@
 # Interpolacja ruchu 🤖 
+⚠️ Stworzony system opiera się na pakietach ROS2 utworzonych w ramach poprzednich laboratoriów.
 ## Zakres laboratorium ✏️ : 
-- stworzenie węzła ROS interpolującego trajektorię w przestrzeni konfiguracyjnej (w przestrzeni złącz manipulatora)
+- stworzenie węzła ROS2 interpolującego trajektorię w przestrzeni konfiguracyjnej (w przestrzeni złącz manipulatora)
 - przy realizacji zadania należy użyć mechanizmu komunikacji klient - serwer 💻 
-- węzeł **jint** (_joints interpolation_) ma przyjmować położenia zadane stawów, czas ruchu oraz inne niezbędne parametry 📔 
+- węzeł **jint** (_joints interpolation_) ma przyjmować położenia zadane stawów, czas ruchu oraz inne niezbędne parametry 📃 
 - węzeł informuje o zakończeniu interpolacji lub o niemożności jej wykonania ( np. położenia zadane poza wartościami granicznymi lub zerowy czas ruchu ⏲️ )
 - węzeł **jint** publikuje kolejne położenia zadane w stawach i przesyła je do węzła _robot_state_publisher_
 - wizualizacja poruszającego się robota w programie RViz2 wraz z zaznaczeniem trajektorii końcówki roboczej 🔧 przy użyciu markerów🖌️ 
@@ -16,7 +17,7 @@
 q(t) - położenie w chwili t  
 q0 - położenie początkowe  
 qf - położenie końcowe  
-tf - czas ruchu/czas zakończenia ruchu ( bo zakładamy, że ruch zaczyna się w chwili t=0)  
+tf - czas ruchu/czas zakończenia ruchu (zakładamy, że ruch zaczyna się w chwili t=0)  
    
 ℹ️  W przypadku interpolacji liniowej prędkość jest stała i równa wartości współczynnika stojącego przy zmiennej _t_, a przyspieszenie jest zerowe. Jest to najprostszy rodzaj interpolacji - niestety cechuje się on zrywnym, mało płynnym ruchem członu dołączonego do złącza ( szczególnie w startowej i końcowej fazie ruchu).  
   
@@ -24,7 +25,8 @@ tf - czas ruchu/czas zakończenia ruchu ( bo zakładamy, że ruch zaczyna się w
 
 ### Interpolacja z ciągłym przebiegiem prędkości:
 Zdecydowaliśmy się na implementację interpolacji wielomianem 3-go stopnia. Możemy na niego nałożyć warunki graniczne na prędkość i położenie ( w naszym przypadku założymy, że ruch rozpoczyna się i kończy z prędkością równą zero).  
-![image](https://user-images.githubusercontent.com/80155305/116912646-c81e8c00-ac48-11eb-83f1-324ab7625815.png)
+![image](https://user-images.githubusercontent.com/80155305/116912646-c81e8c00-ac48-11eb-83f1-324ab7625815.png)  
+ℹ️ W tym przypadku prędkość jest kwadratową funkcją czasu ( nie jest stała, jak miało to miejsce w interpolacji liniowej) - dzięki temu przebiegi trajektorii położenia cechują się gładkością i płynnością.
 
 
 
@@ -32,13 +34,38 @@ Zdecydowaliśmy się na implementację interpolacji wielomianem 3-go stopnia. Mo
 
 
 ## Opis plików źródłowych 📄 : 
+ - **jint.py** - plik zawierający węzeł klienta serwisu interpolacji liniowej. Przy wywoływaniu w konsoli przyjmuje konieczne parametry takie jak: położenia zadane w stawach, czas oraz rodzaj interpolacji 📈. Obsługuje również wszystkie wyjątki związane z np. podaniem położenia zadanego poza limitem, podanie zerowego czasu ruchu, podanie niepoprawnej liczby parametrów. Po zakończeniu interpolacji wyświetla komunikat o parametrach procesu interpolacji oraz o jej pomyślnym zakończeniu 👍 
+- **jint_control_srv.py** - plik z węzłem serwisu obsługującego interpolację liniową. W zależności od wyboru typu interpolacji publikowane są kolejne położenia stawów ( co okres próbkowania 0.1s). Cały opis mechanizmu interpolacji został już opisany powyżej (odpowiednio dla liniowej i wielomianowej). W tym węźle znajduje się również _MarkerPublisher_ - dzięki niemu możemy obserwować trajektorię w programie RViz2.
 
-## Opis struktury systemu 📞 : 
+### ⚠️ WAŻNE
+W repozytorium oprócz pakietów z poszczególnych laboratoriów znajduje się także pakiet **_interpolation_interfaces_**. Jest to osobna pakiet zawierający folder _**/srv**, w którym są przechowywane pliki z definicją struktur komunikacji w ramach serwisów. Pakiet ten został wydzielony, ponieważ utworzenie customowego serwisu wymaga podania odpowiedniej zależności w pliku **CMake.txt** (a do wszystkich innych pakietów używamy _setup.py_).
+
+## Struktura systemu 📞 : 
 ![image](https://user-images.githubusercontent.com/80155305/116981254-8d0f6d80-acc7-11eb-8a95-f7f96fd4c9da.png)
 
 ## Instrukcja uruchomienia systemu 🚀 : 
+1) Zbudowanie paczki z definicjami struktur komunikacji  
+**colcon build --symlink-install --packages-select interpolation_interfaces**  
+2) Zbudowanie właściwego pakietu dla zadania czwartego  
+**colcon build --symlink-install --packages-select lab4_interpolacja**  
+3) Uruchomienie Rviz2 wraz z konfiguracją  
+**ros2 launch lab4_interpolacja lab3.launch.py**  
+4) Uruchomienie serwisu  
+**ros2 run lab4_interpolacja service**  
+5) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
+**ros2 run lab4_interpolacja client [x y z czas typ]**  
+6) Rezultaty interpolacji można obserwować w Rvizie lub w konsoli  
+Dla konsoli: **ros2 topic echo /joint_states**  
+
+⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 : 
+### Interpolacja w przestrzeni konfiguracyjnej
+### Ruch manipulatora w RViz2 wraz z zaznaczeniem trajektorii 🖌️ 
+Solarized dark             |  Solarized Ocean
+:-------------------------:|:-------------------------:
+![](https://media.discordapp.net/attachments/825815082906550304/839482826537173032/unknown.png?width=809&height=587)  |  ![](https://media.discordapp.net/attachments/825815082906550304/839483044774805504/unknown.png?width=682&height=587)
+
 
 
 
