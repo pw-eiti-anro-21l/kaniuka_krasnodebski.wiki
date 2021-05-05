@@ -82,7 +82,7 @@ Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
 
 ______________________________________________________________________________________
 
-## Druga część zadania -> interpolacja w przestrzeni operacyjnej (Kartezjańskiej) 📐 : 
+# Druga część zadania -> interpolacja w przestrzeni operacyjnej (Kartezjańskiej) 📐 : 
 ### Cel zadania ✏️ : 
 - generowanie pozycji układu (niezwiązanego z robotem) poprzez interpolację w przestrzeni operacyjnej
 - węzeł interpolujący wysyła do RViz2 wiadomość typu **PoseStamped** z pakietu _geometry_msgs_
@@ -111,6 +111,20 @@ ________________________________________________________________________________
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 : 
+### Ruch swobodnego układu w przestrzeni kartezjańskiej 🖌️ 
+Interpolacja położenia     |  Interpolacja położenia + orientacji
+:-------------------------:|:-------------------------:
+![](https://cdn.discordapp.com/attachments/825815082906550304/839493226766270494/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839495829589065808/unknown.png)  
+
+## Wykresy trajektorii interpolatorów (położenie) 📉 
+Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
+:-------------------------:|:-------------------------:
+![](https://cdn.discordapp.com/attachments/825815082906550304/839562251500388362/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562327007559700/unknown.png)  
+
+## Wykresy trajektorii interpolatorów (orientacja jako kwaternion) 📉 
+Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
+:-------------------------:|:-------------------------:
+![](https://cdn.discordapp.com/attachments/825815082906550304/839563165188620338/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562448893640784/unknown.png) 
 
 _* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_  
 
