@@ -60,11 +60,19 @@ Dla konsoli: **ros2 topic echo /joint_states**
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 : 
-### Interpolacja w przestrzeni konfiguracyjnej
+## Interpolacja w przestrzeni konfiguracyjnej
 ### Ruch manipulatora w RViz2 wraz z zaznaczeniem trajektorii 🖌️ 
-Solarized dark             |  Solarized Ocean
+Test 1                      |  Test 2
 :-------------------------:|:-------------------------:
-![](https://media.discordapp.net/attachments/825815082906550304/839482826537173032/unknown.png?width=809&height=587)  |  ![](https://media.discordapp.net/attachments/825815082906550304/839483044774805504/unknown.png?width=682&height=587)
+![](https://media.discordapp.net/attachments/825815082906550304/839482826537173032/unknown.png?width=809&height=587)  |  ![](https://media.discordapp.net/attachments/825815082906550304/839483044774805504/unknown.png?width=682&height=587)  
+## Wykresy trajektorii interpolatorów 📉 
+Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
+:-------------------------:|:-------------------------:
+![](https://cdn.discordapp.com/attachments/825815082906550304/839562125156548608/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562037041561650/unknown.png)  
+
+
+
+
 
 
 
@@ -93,7 +101,7 @@ ________________________________________________________________________________
 
 _* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_  
 
-![image](https://user-images.githubusercontent.com/80155305/116990861-fe551d80-acd3-11eb-9db6-c00330ae2f25.png)
+
 
 
 
