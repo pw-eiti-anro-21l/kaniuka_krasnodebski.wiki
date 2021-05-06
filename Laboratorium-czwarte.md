@@ -34,11 +34,11 @@ Zdecydowaliśmy się na implementację interpolacji wielomianem 3-go stopnia. Mo
 
 
 ## Opis plików źródłowych 📄 : 
- - **jint.py** - plik zawierający węzeł klienta serwisu obsługującego interpolację. Przy wywoływaniu w konsoli przyjmuje konieczne parametry takie jak: położenia zadane w stawach, czas oraz rodzaj interpolacji 📈. Obsługuje również wszystkie wyjątki związane z np. podaniem położenia zadanego poza limitem, podanie zerowego czasu ruchu, podanie niepoprawnej liczby parametrów. Po zakończeniu interpolacji wyświetla komunikat o parametrach procesu interpolacji oraz o jej pomyślnym zakończeniu 👍 
-- **jint_control_srv.py** - plik z węzłem serwisu obsługującego interpolację. W zależności od wyboru typu interpolacji publikowane są kolejne położenia stawów ( co okres próbkowania 0.1s). Cały opis mechanizmu interpolacji został już opisany powyżej (odpowiednio dla liniowej i wielomianowej). W tym węźle znajduje się również _MarkerPublisher_ - dzięki niemu możemy obserwować trajektorię w programie RViz2.
+ - **jint.py** - plik zawierający węzeł klienta serwisu obsługującego interpolację. Przy wywoływaniu w konsoli przyjmuje konieczne parametry takie jak: położenia zadane w stawach, czas oraz rodzaj interpolacji 📈. Obsługuje również wszystkie wyjątki związane z np. podaniem położenia zadanego poza limitem, podaniem zerowego czasu ruchu, podaniem niepoprawnej liczby parametrów. Po zakończeniu interpolacji wyświetla komunikat o parametrach procesu interpolacji oraz o jej pomyślnym zakończeniu 👍 
+- **jint_control_srv.py** - plik z węzłem serwisu obsługującym interpolację. W zależności od wyboru typu interpolacji publikowane są kolejne położenia stawów ( co okres próbkowania 0.1s). Cały opis mechanizmu interpolacji został już opisany powyżej (odpowiednio dla interpolacji liniowej i wielomianowej). W tym węźle znajduje się również _MarkerPublisher_ - dzięki niemu możemy obserwować trajektorię w programie RViz2.
 
 ### ⚠️ WAŻNE
-W repozytorium oprócz pakietów z poszczególnych laboratoriów znajduje się także pakiet **_interpolation_interfaces_**. Jest to osobna pakiet zawierający folder _**/srv**, w którym są przechowywane pliki z definicją struktur komunikacji w ramach serwisów. Pakiet ten został wydzielony, ponieważ utworzenie customowego serwisu wymaga podania odpowiedniej zależności w pliku **CMake.txt** (a do wszystkich innych pakietów używamy _setup.py_).
+W repozytorium oprócz pakietów z poszczególnych laboratoriów znajduje się także pakiet **_interpolation_interfaces_**. Jest to osobny pakiet zawierający folder _**/srv**, w którym są przechowywane pliki z definicją struktur komunikacji w ramach serwisów. Pakiet ten został wydzielony, ponieważ utworzenie _customowego_ serwisu wymaga podania odpowiedniej zależności w pliku **CMake.txt** (a do wszystkich innych pakietów używamy _setup.py_).
 
 ## Struktura systemu 📞 : 
 ![image](https://user-images.githubusercontent.com/80155305/116981254-8d0f6d80-acc7-11eb-8a95-f7f96fd4c9da.png)
@@ -54,7 +54,7 @@ W repozytorium oprócz pakietów z poszczególnych laboratoriów znajduje się t
 **ros2 run lab4_interpolacja service**  
 5) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
 **ros2 run lab4_interpolacja client [x y z czas typ]**  
-6) Rezultaty interpolacji można obserwować w Rvizie lub w konsoli  
+6) Rezultaty interpolacji można obserwować w Rviz'ie lub w konsoli  
 Dla konsoli: **ros2 topic echo /joint_states**  
 
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
@@ -85,7 +85,7 @@ ________________________________________________________________________________
 # Druga część zadania -> interpolacja w przestrzeni operacyjnej (Kartezjańskiej) 📐 : 
 ### Cel zadania ✏️ : 
 - generowanie pozycji układu (niezwiązanego z robotem) poprzez interpolację w przestrzeni operacyjnej
-- węzeł interpolujący wysyła do RViz2 wiadomość typu **PoseStamped** z pakietu _geometry_msgs_
+- węzeł interpolujący wysyła do RViz2 wiadomość typu **PoseStamped** z pakietu _/geometry_msgs_
 - wersja podstawowa - interpolacja położenia ze stałą orientacją 🗺️ 
 - wersja rozszerzona - interpolacja również orientacji 🧭 
 - wizualizacja poruszającego się układu w RViz2 z zaznaczeniem pozycji 🖊️ 
@@ -98,7 +98,7 @@ ________________________________________________________________________________
 ![image](https://user-images.githubusercontent.com/80155305/116990689-c0f09000-acd3-11eb-9ca4-30a06519a39b.png)
 
 ## Instrukcja uruchomienia systemu 🚀 : 
-1) budujemy dwie paczki jak wyżej  
+1) Budujemy dwie paczki jak wyżej  
 **colcon build --symlink-install --packages-select interpolation_interfaces**    
 **colcon build --symlink-install --packages-select lab4_interpolacja**   
 2) Uruchamiamy plik launch zawierający Rviz2 z od razu skonfigurowanym _PoseStamped_, _TF_, _MarkerArrays_   
@@ -127,11 +127,11 @@ Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
 ![](https://cdn.discordapp.com/attachments/825815082906550304/839563165188620338/unknown.png)  |  ![](https://cdn.discordapp.com/attachments/825815082906550304/839562448893640784/unknown.png)   
   
 ## ❗ UWAGA  
-Powyższe wykresy nie przypominają kształtem ani linii prostej, ani wielomianu stopnia trzeciego. _**Dlaczego?**_ - Na wykresach widzimy zależność elementów kwaternionu _(w,x,y,z)_ od czasu, ponieważ to właśnie kwaternion jest wymaganym formatem podawania orientacji w wiadomości _PoseStamped_. My zdecydowaliśmy się na interpolację w przestrzeni kątów **R-P-Y** wyrażonych w stopniach. Według nas jest to logiczne i zgodne z intuicją podejście. Nie możemy również wymagać, aby użytkownik korzystający z serwisu podał pożądaną orientację w postaci kwaternionu 🤣 , gdyż jest to o wiele mniej intuicyjne i wygodne niż podanie zestawy kątów **R-P-Y**.
+Powyższe wykresy nie przypominają kształtem ani linii prostej, ani wielomianu stopnia trzeciego. _**Dlaczego?**_ - Na wykresach widzimy zależność elementów kwaternionu _(w, x, y, z)_ od czasu, ponieważ to właśnie kwaternion jest wymaganym formatem podawania orientacji w wiadomości _PoseStamped_. My zdecydowaliśmy się na interpolację w przestrzeni kątów **R-P-Y** wyrażonych w stopniach. Według nas jest to logiczne i zgodne z intuicją podejście. Nie możemy również wymagać, aby użytkownik korzystający z serwisu podał pożądaną orientację w postaci kwaternionu 🤣 , gdyż jest to o wiele mniej intuicyjne i wygodne niż podanie zestawy kątów **R-P-Y**.
 
 
 ## Wykresy trajektorii interpolatorów (orientacja jako RPY) 📉   
-Poniżej widzimy przykładowe wykresy trajektorii zmiennych (czyli kolejno kątów _roll,pitch,yaw_) dla orientacji zadanej równej:   
+Poniżej widzimy przykładowe wykresy trajektorii zmiennych (czyli kolejno kątów _roll, pitch, yaw_) dla orientacji zadanej równej:   
 _**roll = 30 stopni**_  
 _**pitch = 60 stopni**_  
 _**yaw = 90 stopni**_   
