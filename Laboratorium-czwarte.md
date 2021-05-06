@@ -135,9 +135,10 @@ Poniżej widzimy przykładowe wykresy trajektorii zmiennych (czyli kolejno kąt�
 _**roll = 30 stopni**_  
 _**pitch = 60 stopni**_  
 _**yaw = 90 stopni**_   
-Interpolacja liniowa       |  Interpolacja wielomianem 3-go stopnia
-:-------------------------:|:-------------------------:
-![](https://user-images.githubusercontent.com/80155305/117208769-cb0aaf80-adf5-11eb-976e-0641bd8b1ec2.png)  |  ![](https://user-images.githubusercontent.com/80155305/117208831-dfe74300-adf5-11eb-881b-4a0608fc1204.png) 
+### Interpolacja liniowa  
+![](https://user-images.githubusercontent.com/80155305/117208769-cb0aaf80-adf5-11eb-976e-0641bd8b1ec2.png)  
+### Interpolacja wielomianem 3-go stopnia 
+![](https://user-images.githubusercontent.com/80155305/117208831-dfe74300-adf5-11eb-881b-4a0608fc1204.png) 
 
 _* Grafiki zawierające wyprowadzenia wzorów wielomianów interpolacyjnych pochodzą z wykładu 9. z przedmiotu Wstęp do Robotyki prowadzonego na Wydziale EiTI PW przez dr hab. inż. Wojciecha Szynkiewicza_  
 
