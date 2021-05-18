@@ -31,7 +31,14 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 ![image](https://user-images.githubusercontent.com/80155305/115143932-33157380-a04a-11eb-9c71-4a92f4794da2.png)
 * pozycję końcówki otrzymujemy poprzez przemnożenie MPJ (u nas n = 3, gdyż taka jest liczba wierszy w tabeli DH 📓 )
 ![image](https://user-images.githubusercontent.com/80155305/115143976-6821c600-a04a-11eb-81df-f6f0b787c7f4.png)
-* wynikowa macierz zawiera wszystkie potrzebne informacje tj. **wektor położenia** oraz **macierz rotacji**
+* wynikowa macierz zawiera wszystkie potrzebne informacje tj. **wektor położenia** oraz **macierz rotacji**  
+
+
+## Trajektoria testowa 📉  : 
+Elipsa                     |  Prostokąt
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/80155305/118735196-331eb400-b840-11eb-9a97-67c28ac627b4.png)  |  ![](https://user-images.githubusercontent.com/80155305/118735138-197d6c80-b840-11eb-8286-9802fe240d0c.png) 
+ 
 
  
   
@@ -40,6 +47,7 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 ## Opis plików źródłowych 📄 :  
 
 ## Struktura systemu 📞 :  
+![image](https://user-images.githubusercontent.com/80155305/118735257-59445400-b840-11eb-8574-24d7aedb4d2f.png)
 
 ## Instrukcja uruchomienia systemu 🚀 :  
 
