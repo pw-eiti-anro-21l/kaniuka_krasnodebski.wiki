@@ -23,7 +23,7 @@
 - Ruch powinien wykonywać się poprawnie niezależnie od tego jaka będzie początkowa konfiguracja robota (położenie stawów).  
 - Początkową konfigurację można zadawać korzystając ze struktury systemu z poprzedniego zadania (interpolacji w przestrzeni złącz).  
 
-
+## Algorytm analityczny 🎰 
 
  
   
