@@ -8,9 +8,10 @@
 - Opracowujmy **algorytm analityczny** (bez użycia KDL ❗ ).  
 - Przy wyznaczaniu położenia stawów nie uwzględniamy orientacji końcówki - w naszym robocie jest ona stała.
 - Węzeł _**IKIN**_ powinien korzystać z parametrów zdefiniowanych w _rosparam_.
-- Rozkazy dla węzła _**IKIN**_mają pochodzić z węzła interpolacji trajektorii w przestrzeni operacyjnej.  
-- Wyznaczone położenie stawów przesyłamy do robot_state_publisher 🤖  
-- Jeżeli wyznaczenie położenia nie jest możliwe, węzeł IKIN nie publikuje nowej pozycji zadanej oraz sygnalizuje błąd w ROS log ⚠️ 
+- Rozkazy dla węzła _**IKIN**_ mają pochodzić z węzła interpolacji trajektorii w przestrzeni operacyjnej.  
+- Wyznaczone położenie stawów przesyłamy do _robot_state_publisher_ 🤖  
+- Jeżeli wyznaczenie położenia nie jest możliwe, węzeł IKIN nie publikuje nowej pozycji zadanej oraz sygnalizuje błąd w ROS Log ⚠️ 
+![image](https://user-images.githubusercontent.com/80155305/118735372-9872a500-b840-11eb-8d84-73988cb102f7.png)
 - W wersji rozszerzonej należy uwzględnić ograniczenia kinematyki odwrotnej co do przestrzeni roboczej manipulatora.    
 - Porównujemy w RVIZ2, dwie pozycje:  
 1) wyznaczoną przez węzeł interpolacji trajektorii w przestrzeni operacyjnej,  
@@ -20,7 +21,7 @@
 - Wysyłamy szereg rozkazów dla węzła interpolacji trajektorii w przestrzeni operacyjnej sprawdzając poprawność wykonania zadania,  
 - W szczególności zadajemy z węzła _**ocmd**_ ruch końcówki po prostokącie 🔲 i elipsie ⚪ 
 - Ruch ma wykonywać się cyklicznie 🔁 Trajektoria ma pozostawiać ślad w postaci smugi ⚡   
-- Ruch powinien wykonywać się poprawnie niezależnie od tego jaka będzie początkowa konfiguracja robota (położenie stawów).  
+- Ruch powinien wykonywać się poprawnie niezależnie od tego, jaka będzie początkowa konfiguracja robota (położenie stawów).  
 - Początkową konfigurację można zadawać korzystając ze struktury systemu z poprzedniego zadania (interpolacji w przestrzeni złącz).  
 
 ## Algorytm analityczny 🎰 :  
@@ -32,6 +33,7 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 * pozycję końcówki otrzymujemy poprzez przemnożenie MPJ (u nas n = 3, gdyż taka jest liczba wierszy w tabeli DH 📓 )
 ![image](https://user-images.githubusercontent.com/80155305/115143976-6821c600-a04a-11eb-81df-f6f0b787c7f4.png)
 * wynikowa macierz zawiera wszystkie potrzebne informacje tj. **wektor położenia** oraz **macierz rotacji**  
+![image](https://user-images.githubusercontent.com/80155305/118736604-467f4e80-b843-11eb-88e8-453632ff1867.png)
 
 
 ## Trajektoria testowa 📉  : 
@@ -48,8 +50,24 @@ Elipsa                     |  Prostokąt
 
 ## Struktura systemu 📞 :  
 ![image](https://user-images.githubusercontent.com/80155305/118735257-59445400-b840-11eb-8574-24d7aedb4d2f.png)
+ 
+## Instrukcja uruchomienia systemu 🚀 : 
+1) Zbudowanie paczki z definicjami struktur komunikacji  
+**colcon build --symlink-install --packages-select interpolation_interfaces**  
+2) Zbudowanie właściwego pakietu dla zadania piątego  
+**colcon build --symlink-install --packages-select lab5_kinematyka_odwrotna**  
+3) Uruchomienie Rviz2 wraz z konfiguracją  
+**ros2 launch lab4_interpolacja lab3.launch.py**  
+4) Uruchomienie serwisu  
+**ros2 run lab5_kinematyka_odwrotna service2**  
+5) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
+**ros2 run lab5_kinematyka_odwrotna client2 [ _czas_ _rodzaj_trajektorii_testowej_ _parametr_a_figury_ _parametr_b_figury_]**  
+6) Uruchomienie właściwego węzła IKIN  
+**ros2 run lab5_kinematyka_odwrotna ikin**
+7) Uruchomienie węzła zaznaczającego pozycję narzędzia ( do celów testowo - porównawczych)  
+**ros2 run lab5_kinematyka_odwrotna kdl**
 
-## Instrukcja uruchomienia systemu 🚀 :  
+⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 :  
   
