@@ -56,6 +56,11 @@ _**ikin.py**_ - w pliku zaimplementowaliśmy algorytm obliczający wartości zmi
 - _parametr **b** figury_  - długość drugiego boku prostokąta lub półoś mała elipsy  
   
 ✅ Po pozytywnym zakończeniu wykreślania trajektorii serwis zwraca wiadomość z parametrami trajektorii oraz z potwierdzeniem wykonania zlecenia przez serwis.  
+  
+**_oint_control_srv.py_** - plik z węzłem serwisu generującego trajektorię testową. Wyróżniamy dwa typy interpolacji:
+* **rectangle** - prostokątna  
+* **ellipse** - eliptyczna  
+Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pliku _.json_. Kolejne punkty obu figur zadawane są z krokiem dyskretnym. Gęstość punktów na obwodzie figury zależy od ilorazu zadanego czasu generacji trajektorii oraz od czasu próbkowania (100 ms).
 
 ## Struktura systemu 📞 :  
 ![image](https://user-images.githubusercontent.com/80155305/118735257-59445400-b840-11eb-8574-24d7aedb4d2f.png)
