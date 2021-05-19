@@ -87,11 +87,17 @@ Elipsa                     |  Prostokąt
 4) Uruchomienie serwisu  
 **ros2 run lab5_kinematyka_odwrotna service2**  
 5) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
-**ros2 run lab5_kinematyka_odwrotna client2 [ _czas_ _rodzaj_trajektorii_testowej_ _parametr_a_figury_ _parametr_b_figury_]**  
+**ros2 run lab5_kinematyka_odwrotna client2 [ _`czas`_ _`rodzaj_trajektorii_testowej`_ _`parametr_a_figury`_ _`parametr_b_figury`_]**  
 6) Uruchomienie właściwego węzła IKIN  
 **ros2 run lab5_kinematyka_odwrotna ikin**
 7) Uruchomienie węzła zaznaczającego pozycję narzędzia ( do celów testowo - porównawczych)  
-**ros2 run lab5_kinematyka_odwrotna kdl**
+**ros2 run lab5_kinematyka_odwrotna kdl**  
+  
+**EWENTUALNIE ⬇️** - zadanie początkowej pozycji startowej innej niż domyślna po odpaleniu RViz2  
+8) Uruchomienie serwisu interpolacji trajektorii  
+**ros2 run lab4_interpolacja service**  
+9) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
+**ros2 run lab4_interpolacja client [_`przesunięcie w złączu #1`_ _`przesunięcie w złączu #2`_ _`przesunięcie w złączu #3`_ _`czas`_ _`typ`_]**  
 
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
