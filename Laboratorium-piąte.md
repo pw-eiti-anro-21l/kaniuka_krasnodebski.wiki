@@ -60,7 +60,19 @@ _**ikin.py**_ - w pliku zaimplementowaliśmy algorytm obliczający wartości zmi
 **_oint_control_srv.py_** - plik z węzłem serwisu generującego trajektorię testową. Wyróżniamy dwa typy interpolacji:
 * **rectangle** - prostokątna  
 * **ellipse** - eliptyczna  
+  
 Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pliku _.json_. Kolejne punkty obu figur zadawane są z krokiem dyskretnym. Gęstość punktów na obwodzie figury zależy od ilorazu zadanego czasu generacji trajektorii oraz od czasu próbkowania (100 ms).
+
+
+## Śledzenie trajektorii testowej 🕵️   : 
+Elipsa                     |  Prostokąt
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/80155305/118841702-d1565c80-b8c8-11eb-8429-16c23daced30.png)  |  ![](https://user-images.githubusercontent.com/80155305/118841408-95bb9280-b8c8-11eb-87b6-2510c17b693e.png) 
+### Legenda:  
+🔴 - część trajektorii testowej poza zasięgiem manipulatora  
+🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora
+
+
 
 ## Struktura systemu 📞 :  
 ![image](https://user-images.githubusercontent.com/80155305/118735257-59445400-b840-11eb-8574-24d7aedb4d2f.png)
@@ -84,5 +96,5 @@ Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pli
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 :  
-![image](https://user-images.githubusercontent.com/80155305/118833343-a9172f80-b8c1-11eb-851a-2985621499b6.png)
-Przebiegi zmiennych z **rqt_plot** potwierdzają zgodność pozycji końcówki robota z poszczególnych potoków przetwarzania pozycji zadanej przez interpolator (z użyciem odwrotnej kinematyki i bez).
+![image](https://user-images.githubusercontent.com/80155305/118841026-33fb2880-b8c8-11eb-8acc-23e0699e322d.png)
+Przebiegi zmiennych z **rqt_plot** potwierdzają zgodność pozycji końcówki robota z poszczególnych potoków przetwarzania pozycji zadanej przez interpolator (z użyciem odwrotnej kinematyki i bez). Na wykresie nie zamieszczono przebiegów dla współrzędnej **x**, ponieważ końcówka robota śledzi trajektorię poruszając się jedynie w płaszczyźnie _**YZ**_.
