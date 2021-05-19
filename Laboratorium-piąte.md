@@ -96,7 +96,7 @@ Elipsa                     |  Prostokąt
 **EWENTUALNIE ⬇️** - zadanie początkowej pozycji startowej innej niż domyślna po odpaleniu RViz2  
 8) Uruchomienie serwisu interpolacji trajektorii  
 **ros2 run lab4_interpolacja service**  
-9) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
+9) Podanie parametrów przy uruchamianiu węzła klienta serwisu interpolacji trajektorii
 **ros2 run lab4_interpolacja client [_`przesunięcie w złączu #1`_ _`przesunięcie w złączu #2`_ _`przesunięcie w złączu #3`_ _`czas`_ _`typ`_]**  
 
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
