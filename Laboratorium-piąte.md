@@ -71,7 +71,7 @@ Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pli
 2) Zbudowanie właściwego pakietu dla zadania piątego  
 **colcon build --symlink-install --packages-select lab5_kinematyka_odwrotna**  
 3) Uruchomienie Rviz2 wraz z konfiguracją  
-**ros2 launch lab4_interpolacja lab3.launch.py**  
+**ros2 launch lab5_kinematyka_odwrotna lab3.launch.py**  
 4) Uruchomienie serwisu  
 **ros2 run lab5_kinematyka_odwrotna service2**  
 5) Podanie parametrów przy uruchamianiu węzła klienta serwisu  
