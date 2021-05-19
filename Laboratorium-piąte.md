@@ -46,7 +46,16 @@ Elipsa                     |  Prostokąt
   
   
 
-## Opis plików źródłowych 📄 :  
+## Opis plików źródłowych 📄 : 
+_**ikin.py**_ - w pliku zaimplementowaliśmy algorytm obliczający wartości zmiennych złączowych dla zadanego położenia końcówki manipulatora (odwrotne zadanie kinematyki). Parametry takie jak długości członów wczytywane są z serwera parametrów 💻. W przypadku gdy zmienna złączowa wychodzi poza dozwolony limit generowany jest błąd w ROS Log ⚠️. Końcówka manipulatora podczas przemieszczania pozostawia ślad swojej trajektorii w postaci smugi 🖍️ (obsługa przy pomocy _Marker Arrays_). 
+   
+**_oint.py_** - plik zawiera węzeł klienta serwisu 📞 odpowiedzialnego za generowanie trajektorii testowej 〽️. Sprawdza poprawność parametrów wywołania serwisu. Wspomniane parametry to kolejno:  
+- _czas_ zakreślenia pełnej trajektorii testowej ⌚ 
+- _kształt_ trajektorii testowej ➡️  prostokąt lub elipsa
+- _parametr **a** figury_  - długość pierwszego boku prostokąta lub półoś wielka elipsy
+- _parametr **b** figury_  - długość drugiego boku prostokąta lub półoś mała elipsy  
+  
+✅ Po pozytywnym zakończeniu wykreślania trajektorii serwis zwraca wiadomość z parametrami trajektorii oraz z potwierdzeniem wykonania zlecenia przez serwis.  
 
 ## Struktura systemu 📞 :  
 ![image](https://user-images.githubusercontent.com/80155305/118735257-59445400-b840-11eb-8574-24d7aedb4d2f.png)
