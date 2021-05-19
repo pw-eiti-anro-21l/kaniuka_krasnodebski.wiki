@@ -5,15 +5,15 @@
 
 ## Zakres laboratorium ✏️ : 
 - Tworzymy węzeł _**IKIN**_ rozwiązujący kinematykę odwrotną manipulatora, na którym dotychczas pracowaliśmy.
-- Opracowujmy **algorytm analityczny** (bez użycia KDL ❗ ).  
+- Opracowujmy **algorytm analityczny** (bez użycia KDL ❗).  
 - Przy wyznaczaniu położenia stawów nie uwzględniamy orientacji końcówki - w naszym robocie jest ona stała.
 - Węzeł _**IKIN**_ powinien korzystać z parametrów zdefiniowanych w _rosparam_.
 - Rozkazy dla węzła _**IKIN**_ mają pochodzić z węzła interpolacji trajektorii w przestrzeni operacyjnej.  
 - Wyznaczone położenie stawów przesyłamy do _robot_state_publisher_ 🤖  
-- Jeżeli wyznaczenie położenia nie jest możliwe, węzeł IKIN nie publikuje nowej pozycji zadanej oraz sygnalizuje błąd w ROS Log ⚠️ 
+- Jeżeli wyznaczenie położenia nie jest możliwe, węzeł IKIN nie publikuje nowej pozycji zadanej oraz sygnalizuje błąd w **ROS Log** ⚠️ 
 ![image](https://user-images.githubusercontent.com/80155305/118735372-9872a500-b840-11eb-8d84-73988cb102f7.png)
 - W wersji rozszerzonej należy uwzględnić ograniczenia kinematyki odwrotnej co do przestrzeni roboczej manipulatora.    
-- Porównujemy w RVIZ2, dwie pozycje:  
+- Porównujemy w RVIZ2, dwie pozycje 👓:  
 1) wyznaczoną przez węzeł interpolacji trajektorii w przestrzeni operacyjnej,  
 2) pochodzącą z _robot_state_publisher_. 
 
@@ -53,17 +53,17 @@ _**ikin.py**_ - w pliku zaimplementowaliśmy algorytm obliczający wartości zmi
    
 **_oint.py_** - plik zawiera węzeł klienta serwisu 📞 odpowiedzialnego za generowanie trajektorii testowej 〽️. Sprawdza poprawność parametrów wywołania serwisu. Wspomniane parametry to kolejno:  
 - _czas_ zakreślenia pełnej trajektorii testowej ⌚ 
-- _kształt_ trajektorii testowej ➡️  prostokąt lub elipsa
+- _kształt_ trajektorii testowej ➡️  **prostokąt** lub **elipsa**
 - _parametr **a** figury_  - długość pierwszego boku prostokąta lub półoś wielka elipsy
 - _parametr **b** figury_  - długość drugiego boku prostokąta lub półoś mała elipsy  
   
-✅ Po pozytywnym zakończeniu wykreślania trajektorii serwis zwraca wiadomość z parametrami trajektorii oraz z potwierdzeniem wykonania zlecenia przez serwis.  
+✅ Po pozytywnym zakończeniu wykreślania trajektorii serwis zwraca wiadomość z parametrami trajektorii oraz z potwierdzeniem wykonania zlecenia.
   
 **_oint_control_srv.py_** - plik z węzłem serwisu generującego trajektorię testową. Wyróżniamy dwa typy interpolacji:
 * **rectangle** - prostokątna  
 * **ellipse** - eliptyczna  
   
-Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pliku _.json_. Kolejne punkty obu figur zadawane są z krokiem dyskretnym. Gęstość punktów na obwodzie figury zależy od ilorazu zadanego czasu generacji trajektorii oraz od czasu próbkowania (100 ms).
+Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pliku _.json_. Kolejne punkty obu figur zadawane są z krokiem dyskretnym. Gęstość punktów na obwodzie figury zależy od ilorazu zadanego czasu generacji trajektorii przez czasu próbkowania (100 ms).
 
 
 ## Uwzględnienie ograniczeń manipulatora podczas śledzenia trajektorii 🛑 : 
@@ -72,7 +72,7 @@ Elipsa                     |  Prostokąt
 ![](https://user-images.githubusercontent.com/80155305/118841702-d1565c80-b8c8-11eb-8429-16c23daced30.png)  |  ![](https://user-images.githubusercontent.com/80155305/118841408-95bb9280-b8c8-11eb-87b6-2510c17b693e.png) 
 ### Legenda:  
 🔴 - część trajektorii testowej poza zasięgiem manipulatora  
-🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora
+🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora (będąca w jego zasięgu)
 
 
 
@@ -92,14 +92,14 @@ Elipsa                     |  Prostokąt
 **ros2 run lab5_kinematyka_odwrotna client2 [ _`czas`_ _`rodzaj_trajektorii_testowej`_ _`parametr_a_figury`_ _`parametr_b_figury`_]**  
 6) Uruchomienie właściwego węzła IKIN  
 **ros2 run lab5_kinematyka_odwrotna ikin**
-7) Uruchomienie węzła zaznaczającego pozycję narzędzia ( do celów testowo - porównawczych)  
+7) Uruchomienie węzła zaznaczającego pozycję narzędzia (do celów testowo - porównawczych)  
 **ros2 run lab5_kinematyka_odwrotna kdl**  
   
 **EWENTUALNIE ⬇️** - zadanie początkowej pozycji startowej innej niż domyślna po odpaleniu RViz2  
 8) Uruchomienie serwisu interpolacji trajektorii  
-**ros2 run lab4_interpolacja service**  
-9) Podanie parametrów przy uruchamianiu węzła klienta serwisu interpolacji trajektorii
-**ros2 run lab4_interpolacja client [_`przesunięcie w złączu #1`_ _`przesunięcie w złączu #2`_ _`przesunięcie w złączu #3`_ _`czas`_ _`typ`_]**  
+**ros2 run lab5_kinematyka_odwrotna service**  
+9) Podanie parametrów przy uruchamianiu węzła klienta serwisu interpolacji trajektorii  
+**ros2 run lab5_kinematyka_odwrotna client [_`przesunięcie w złączu #1`_ _`przesunięcie w złączu #2`_ _`przesunięcie w złączu #3`_ _`czas`_ _`typ`_]**  
 
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
@@ -108,7 +108,7 @@ Elipsa                     |  Prostokąt
 ## Porównanie trajektorii testowej oraz trajektorii końcówki manipulatora 🕵️ : 
 Elipsa                     |  Prostokąt
 :-------------------------:|:-------------------------:
-![](https://user-images.githubusercontent.com/80155305/118841702-d1565c80-b8c8-11eb-8429-16c23daced30.png)  |  ![](https://user-images.githubusercontent.com/80155305/118867768-ba713380-b8e3-11eb-9602-428bc8f97121.png) 
+![](https://user-images.githubusercontent.com/80155305/118870251-9e22c600-b8e6-11eb-995c-62b33eb5af8e.png)  |  ![](https://user-images.githubusercontent.com/80155305/118870314-b1ce2c80-b8e6-11eb-8a20-7a9f2812dcc2.png) 
 ### Legenda:  
 ⚪ - trajektoria testowa wyznaczana przez _**oint_control_srv**_   
 🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora 
