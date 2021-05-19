@@ -84,5 +84,5 @@ Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pli
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 :  
-  
+![image](https://user-images.githubusercontent.com/80155305/118833343-a9172f80-b8c1-11eb-851a-2985621499b6.png)
 Przebiegi zmiennych z **rqt_plot** potwierdzają zgodność pozycji końcówki robota z poszczególnych potoków przetwarzania pozycji zadanej przez interpolator (z użyciem odwrotnej kinematyki i bez).
