@@ -40,6 +40,8 @@ Nasz manipulator opisywany jest zgodnie z notacją DH przez 4 parametry. Tabela 
 Elipsa                     |  Prostokąt
 :-------------------------:|:-------------------------:
 ![](https://user-images.githubusercontent.com/80155305/118735196-331eb400-b840-11eb-9a97-67c28ac627b4.png)  |  ![](https://user-images.githubusercontent.com/80155305/118735138-197d6c80-b840-11eb-8286-9802fe240d0c.png) 
+### Legenda:  
+⚪ - trajektoria testowa wyznaczana przez _**oint_control_srv**_  
  
 
  
@@ -64,7 +66,7 @@ _**ikin.py**_ - w pliku zaimplementowaliśmy algorytm obliczający wartości zmi
 Serwis wykorzystuje wartości długości członów manipulatora wczytywane z pliku _.json_. Kolejne punkty obu figur zadawane są z krokiem dyskretnym. Gęstość punktów na obwodzie figury zależy od ilorazu zadanego czasu generacji trajektorii oraz od czasu próbkowania (100 ms).
 
 
-## Śledzenie trajektorii testowej 🕵️   : 
+## Uwzględnienie ograniczeń manipulatora podczas śledzenia trajektorii 🛑 : 
 Elipsa                     |  Prostokąt
 :-------------------------:|:-------------------------:
 ![](https://user-images.githubusercontent.com/80155305/118841702-d1565c80-b8c8-11eb-8429-16c23daced30.png)  |  ![](https://user-images.githubusercontent.com/80155305/118841408-95bb9280-b8c8-11eb-87b6-2510c17b693e.png) 
@@ -102,5 +104,15 @@ Elipsa                     |  Prostokąt
 ⚠️ Przy uruchamianiu kolejnych węzłów w nowych oknach konsoli należy wskazać na pliki źródłowe ROS2: **source install/setup.bash** ❗ 
 
 ## Przebieg testów 👨‍🔬 :  
+
+## Porównanie trajektorii testowej oraz trajektorii końcówki manipulatora 🕵️ : 
+Elipsa                     |  Prostokąt
+:-------------------------:|:-------------------------:
+![](https://user-images.githubusercontent.com/80155305/118841702-d1565c80-b8c8-11eb-8429-16c23daced30.png)  |  ![](https://user-images.githubusercontent.com/80155305/118867768-ba713380-b8e3-11eb-9602-428bc8f97121.png) 
+### Legenda:  
+⚪ - trajektoria testowa wyznaczana przez _**oint_control_srv**_   
+🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora 
+
+## Wykresy rqt_graph 📊: 
 ![image](https://user-images.githubusercontent.com/80155305/118841026-33fb2880-b8c8-11eb-8acc-23e0699e322d.png)
 Przebiegi zmiennych z **rqt_plot** potwierdzają zgodność pozycji końcówki robota z poszczególnych potoków przetwarzania pozycji zadanej przez interpolator (z użyciem odwrotnej kinematyki i bez). Na wykresie nie zamieszczono przebiegów dla współrzędnej **x**, ponieważ końcówka robota śledzi trajektorię poruszając się jedynie w płaszczyźnie _**YZ**_.
