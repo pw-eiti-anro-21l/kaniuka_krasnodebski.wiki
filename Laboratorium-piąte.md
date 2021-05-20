@@ -114,7 +114,7 @@ Elipsa                     |  Prostokąt
 🟢 - część trajektorii testowej przebyta przez końcówkę manipulatora 
 
 ## Wykresy rqt_graph 📊: 
-### Porównanie położenia końcówki manipulatora oraz trajektorii testowej  
+### Porównanie położenia końcówki manipulatora dla trajektorii testowej  
 ![image](https://user-images.githubusercontent.com/80155305/118882310-599e2700-b8f4-11eb-807b-8ad269924148.png)
 <!-- ![image](https://user-images.githubusercontent.com/80155305/118879985-a03e5200-b8f1-11eb-8ced-1c278d0c244c.png)    -->  
 ✅ Przebiegi zmiennych z **rqt_plot** potwierdzają zgodność pozycji końcówki robota z poszczególnych potoków przetwarzania pozycji zadanej przez interpolator (z użyciem odwrotnej kinematyki i bez).  
